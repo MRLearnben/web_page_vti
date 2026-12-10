@@ -10,7 +10,7 @@ const { data, id } = program;
 ---
 
 <article
-  class="program-card flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-white p-6 shadow-xs transition-all hover:border-slate-300 hover:shadow-md"
+  class="program-card card-lift group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-white p-6 shadow-xs hover:border-brand-blue/35 hover:shadow-md"
   data-audiences={data.audiences.join(',')}
   data-domain={data.domain}
 >
@@ -24,13 +24,13 @@ const { data, id } = program;
       </span>
     </div>
 
-    <h3 class="mt-4 font-display text-lg font-bold leading-snug text-navy-900">
+    <h3 class="mt-4 type-card-title text-navy-900">
       <a href={`/programs/${id}`} class="hover:text-brand-blue transition-colors">
         {data.title}
       </a>
     </h3>
 
-    <p class="mt-2.5 text-sm leading-relaxed text-slate-ink">
+    <p class="mt-2.5 text-[14.5px] leading-[1.62] text-slate-ink">
       {data.summary}
     </p>
 
@@ -44,7 +44,7 @@ const { data, id } = program;
   </div>
 
   <div class="mt-6 border-t border-border-subtle pt-4">
-    <div class="flex items-center justify-between text-xs text-slate-ink">
+    <div class="flex items-center justify-between text-xs font-medium tabular-nums text-slate-ink">
       <span>{data.durationWeeks} Weeks • {data.scheduleFormat}</span>
     </div>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-2">

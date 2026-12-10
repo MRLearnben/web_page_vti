@@ -54,19 +54,88 @@ const schemas = jsonLd
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vti-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
 
     {schemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-navy-900 antialiased">
+  <body class="min-h-screen flex flex-col bg-white text-navy-900 antialiased selection:bg-brand-blue/15 selection:text-navy-900">
     <Header />
     <main class="flex-1">
       <slot />
     </main>
     <Footer />
+
+    <script>
+      const syncThemeButtons = (isDark: boolean) => {
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(isDark));
+          btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        });
+      };
+
+      const initTheme = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        syncThemeButtons(isDark);
+
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextDark = !document.documentElement.classList.contains('dark');
+            document.documentElement.classList.toggle('dark', nextDark);
+            document.documentElement.style.colorScheme = nextDark ? 'dark' : 'light';
+            try {
+              localStorage.setItem('vti-theme', nextDark ? 'dark' : 'light');
+            } catch {}
+            syncThemeButtons(nextDark);
+          });
+        });
+      };
+
+      const initReveal = () => {
+        const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if (!items.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const delay = Number(el.dataset.revealDelay ?? '0');
+              if (delay > 0) {
+                el.style.transitionDelay = `${delay}ms`;
+              }
+              el.setAttribute('data-reveal', 'visible');
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+        );
+
+        items.forEach((el) => observer.observe(el));
+      };
+
+      initTheme();
+      initReveal();
+    </script>
   </body>
 </html>

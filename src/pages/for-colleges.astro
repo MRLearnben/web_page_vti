@@ -34,13 +34,13 @@ const offerings = [
   <section class="border-b border-border-subtle bg-surface-soft py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <span class="inline-flex items-center rounded-full border border-border-subtle bg-white px-3 py-1 text-xs font-semibold text-navy-700">
+        <span class="inline-flex items-center rounded-full border border-border-subtle bg-white px-3.5 py-1 text-xs font-semibold tracking-wide text-navy-700">
           Institutional Partnerships (Arts, Science &amp; Engineering Colleges)
         </span>
-        <h1 class="mt-4 font-display text-3xl font-extrabold text-navy-900 sm:text-5xl">
-          Reliable Academic &amp; Placement Partnerships for Colleges.
+        <h1 class="mt-4 type-page-title text-navy-900">
+          Reliable Academic &amp; Placement Partnerships for <span class="type-serif-accent text-brand-blue">Colleges.</span>
         </h1>
-        <p class="mt-4 text-lg leading-relaxed text-slate-ink">
+        <p class="mt-4 type-lead text-slate-ink">
           VTI Solutions collaborates with universities and autonomous colleges through structured MoUs—delivering
           practical, industry-aligned skill programs that raise student employability and placement readiness.
         </p>
@@ -65,10 +65,10 @@ const offerings = [
   <section class="bg-white py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
-        <h2 class="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+        <h2 class="type-section-title text-navy-900">
           How We Work With Campuses
         </h2>
-        <p class="mt-2 text-sm text-slate-ink">
+        <p class="mt-2.5 text-[15px] text-slate-ink">
           Flexible delivery models—on-campus, hybrid, or live instructor-led—mapped to your department timetable.
         </p>
       </div>
@@ -76,8 +76,8 @@ const offerings = [
       <div class="mt-10 grid gap-6 md:grid-cols-2">
         {offerings.map((item) => (
           <div class="rounded-2xl border border-border-subtle bg-surface-soft p-6 sm:p-8">
-            <h3 class="font-display text-lg font-bold text-navy-900">{item.title}</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-slate-ink">{item.description}</p>
+            <h3 class="type-card-title text-navy-900">{item.title}</h3>
+            <p class="mt-2.5 text-[14.5px] leading-[1.65] text-slate-ink">{item.description}</p>
           </div>
         ))}
       </div>

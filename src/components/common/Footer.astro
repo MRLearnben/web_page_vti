@@ -2,13 +2,13 @@
 import { SITE } from '../../data/site';
 ---
 
-<footer class="border-t border-border-subtle bg-navy-950 text-slate-300">
+<footer class="border-t border-border-subtle bg-navy-950 text-slate-300 dark:bg-[#050914]">
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       <div>
         <a
           href="/"
-          class="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-xs"
+          class="vti-logo-pill inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-xs"
           aria-label={`${SITE.name} Home`}
         >
           <img
@@ -17,7 +17,7 @@ import { SITE } from '../../data/site';
             class="h-10 w-auto object-contain"
           />
         </a>
-        <p class="mt-4 text-sm leading-relaxed text-slate-400">
+        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">
           Structured, mentor-led skill and career development for UG/PG Arts &amp; Science students,
           Engineering graduates, and Working Professionals.
         </p>
@@ -45,8 +45,8 @@ import { SITE } from '../../data/site';
       </div>
 
       <div>
-        <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Learning Tracks</h3>
-        <ul class="mt-4 space-y-2.5 text-sm">
+        <h3 class="font-display text-xs font-semibold uppercase tracking-[0.14em] text-slate-200">Learning Tracks</h3>
+        <ul class="mt-4 space-y-2.5 text-[14.5px]">
           <li><a href="/tracks/arts-and-science" class="hover:text-white transition-colors">Arts &amp; Science (UG / PG)</a></li>
           <li><a href="/tracks/engineering" class="hover:text-white transition-colors">Engineering Students</a></li>
           <li><a href="/tracks/working-professionals" class="hover:text-white transition-colors">Working Professionals</a></li>
@@ -56,8 +56,8 @@ import { SITE } from '../../data/site';
       </div>
 
       <div>
-        <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Company &amp; Explore</h3>
-        <ul class="mt-4 space-y-2.5 text-sm">
+        <h3 class="font-display text-xs font-semibold uppercase tracking-[0.14em] text-slate-200">Company &amp; Explore</h3>
+        <ul class="mt-4 space-y-2.5 text-[14.5px]">
           <li><a href="/about" class="hover:text-white transition-colors">About Us</a></li>
           <li><a href="/services" class="hover:text-white transition-colors">Our Services</a></li>
           <li><a href="/outcomes" class="hover:text-white transition-colors">Alumni Outcomes</a></li>
@@ -68,11 +68,11 @@ import { SITE } from '../../data/site';
       </div>
 
       <div>
-        <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Contact Admissions</h3>
-        <ul class="mt-4 space-y-3 text-sm">
+        <h3 class="font-display text-xs font-semibold uppercase tracking-[0.14em] text-slate-200">Contact Admissions</h3>
+        <ul class="mt-4 space-y-3 text-[14.5px]">
           <li>
-            <span class="block text-xs text-slate-400">Phone &amp; WhatsApp</span>
-            <a href={SITE.phoneHref} class="font-medium text-white hover:text-blue-300 transition-colors">
+            <span class="block text-xs tracking-wide text-slate-400">Phone &amp; WhatsApp</span>
+            <a href={SITE.phoneHref} class="font-medium tabular-nums text-white hover:text-blue-300 transition-colors">
               {SITE.phoneDisplay}
             </a>
           </li>

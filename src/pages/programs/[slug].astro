@@ -52,14 +52,14 @@ const courseSchema = {
             ))}
           </div>
 
-          <h1 class="mt-4 font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">
+          <h1 class="mt-4 type-page-title text-navy-900">
             {data.title}
           </h1>
-          <p class="mt-4 text-base leading-relaxed text-slate-ink sm:text-lg">
+          <p class="mt-4 type-lead text-slate-ink">
             {data.summary}
           </p>
 
-          <div class="mt-6 prose prose-slate max-w-none text-sm leading-relaxed text-navy-800">
+          <div class="mt-6 prose-vti text-[15.5px]">
             <Content />
           </div>
 
@@ -73,11 +73,11 @@ const courseSchema = {
         </div>
 
         <aside class="rounded-2xl border border-border-subtle bg-white p-6 shadow-xs h-fit">
-          <h2 class="font-display text-lg font-bold text-navy-900">Program Snapshot</h2>
-          <dl class="mt-4 space-y-3 border-t border-border-subtle pt-4 text-sm">
+          <h2 class="type-card-title text-navy-900">Program Snapshot</h2>
+          <dl class="mt-4 space-y-3 border-t border-border-subtle pt-4 text-[14.5px]">
             <div class="flex justify-between gap-4">
               <dt class="text-slate-ink">Duration</dt>
-              <dd class="font-semibold text-navy-900">{data.durationWeeks} Weeks</dd>
+              <dd class="font-semibold tabular-nums text-navy-900">{data.durationWeeks} Weeks</dd>
             </div>
             <div class="flex justify-between gap-4">
               <dt class="text-slate-ink">Schedule</dt>
@@ -89,7 +89,7 @@ const courseSchema = {
             </div>
             <div class="flex justify-between gap-4">
               <dt class="text-slate-ink">Next Cohort</dt>
-              <dd class="font-semibold text-navy-900">{data.nextCohort}</dd>
+              <dd class="font-semibold tabular-nums text-navy-900">{data.nextCohort}</dd>
             </div>
           </dl>
 
@@ -151,8 +151,8 @@ const courseSchema = {
   <section class="border-t border-border-subtle bg-surface-soft py-14">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
-        <h2 class="font-display text-2xl font-bold text-navy-900">Curriculum Syllabus</h2>
-        <p class="mt-2 text-sm text-slate-ink">
+        <h2 class="type-section-title text-navy-900">Curriculum Syllabus</h2>
+        <p class="mt-2.5 text-[15px] text-slate-ink">
           Structured weekly modules balancing clear conceptual walkthroughs with hands-on exercises.
         </p>
       </div>
@@ -160,13 +160,13 @@ const courseSchema = {
       <div class="mt-8 space-y-4">
         {data.modules.map((mod, idx) => (
           <details open={idx === 0} class="group rounded-2xl border border-border-subtle bg-white p-6">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-navy-900">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[17px] font-bold tracking-[-0.015em] text-navy-900">
               <span>{mod.title}</span>
               <span class="text-slate-400 transition-transform group-open:rotate-45">+</span>
             </summary>
             <ul class="mt-4 space-y-2 border-t border-border-subtle pt-4">
               {mod.topics.map((topic) => (
-                <li class="flex items-start gap-2.5 text-sm text-slate-ink">
+                <li class="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-slate-ink">
                   <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>
                   <span>{topic}</span>
                 </li>
@@ -181,13 +181,13 @@ const courseSchema = {
   <!-- Capstones -->
   <section class="border-t border-border-subtle bg-white py-14">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl font-bold text-navy-900">Real-World Capstone Projects</h2>
+      <h2 class="type-section-title text-navy-900">Real-World Capstone Projects</h2>
       <div class="mt-8 grid gap-6 md:grid-cols-2">
         {data.capstones.map((cap, idx) => (
           <div class="rounded-2xl border border-border-subtle bg-surface-soft p-6">
-            <span class="font-mono text-xs font-semibold text-brand-blue">CAPSTONE 0{idx + 1}</span>
-            <h3 class="mt-2 font-display text-lg font-bold text-navy-900">{cap.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-ink">{cap.description}</p>
+            <span class="font-mono text-xs font-semibold tabular-nums text-brand-blue">CAPSTONE 0{idx + 1}</span>
+            <h3 class="mt-2 type-card-title text-navy-900">{cap.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-[1.65] text-slate-ink">{cap.description}</p>
           </div>
         ))}
       </div>

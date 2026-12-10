@@ -15,6 +15,20 @@ import {
 const allPrograms = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 const outcomes = (await getCollection('outcomes')).sort((a, b) => a.data.order - b.data.order);
 
+const TOOLING_STACK = [
+  'Python',
+  'SQL & PostgreSQL',
+  'Power BI',
+  'Excel & TallyPrime',
+  'React & TypeScript',
+  'Node.js & Express',
+  'Java & Spring Boot',
+  'AWS & Docker',
+  'Figma & UI Systems',
+  'Git & GitHub',
+  'GA4 & Growth SEO',
+];
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -31,30 +45,47 @@ const faqSchema = {
 
 <BaseLayout jsonLd={faqSchema}>
   <!-- Hero -->
-  <section class="border-b border-border-subtle bg-gradient-to-b from-surface-soft to-white py-16 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section class="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-surface-soft to-white py-16 sm:py-20">
+    <!-- Subtle architectural grid & ambient glow -->
+    <div class="bg-hero-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden="true"></div>
+    <div
+      class="animate-float-slow pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-brand-blue/10 blur-3xl dark:bg-brand-blue/20"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="animate-float-slow pointer-events-none absolute top-28 right-1/5 h-64 w-64 rounded-full bg-outcome-teal/10 blur-3xl dark:bg-outcome-teal/15"
+      style="animation-delay: -3.5s;"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-3xl text-center">
-        <span class="inline-flex items-center rounded-full border border-border-subtle bg-white px-3.5 py-1 text-xs font-semibold text-navy-700 shadow-2xs">
+        <span class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white/90 px-4 py-1.5 text-xs font-semibold tracking-wide text-navy-700 shadow-2xs backdrop-blur-xs">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-outcome-teal opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-outcome-teal"></span>
+          </span>
           {SITE.name} &bull; Skill &amp; Career Development
         </span>
-        <h1 class="mt-5 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-5xl">
-          Practical Skills Built for College Degrees and Working Careers.
+        <h1 class="animate-fade-up-1 mt-5 type-hero text-navy-900">
+          Practical Skills Built for College Degrees and <span class="type-serif-accent text-brand-blue">Working Careers.</span>
         </h1>
-        <p class="mt-5 text-base leading-relaxed text-slate-ink sm:text-lg">
-          Structured, mentor-led programs for <strong>UG/PG Arts &amp; Science students</strong>,
-          <strong>Engineering graduates</strong>, and <strong>Working Professionals</strong>—designed to turn
+        <p class="animate-fade-up-2 mx-auto mt-5 max-w-2xl type-lead text-slate-ink">
+          Structured, mentor-led programs for <strong class="font-semibold text-navy-900">UG/PG Arts &amp; Science students</strong>,
+          <strong class="font-semibold text-navy-900">Engineering graduates</strong>, and <strong class="font-semibold text-navy-900">Working Professionals</strong>—designed to turn
           classroom knowledge into job-ready capability.
         </p>
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div class="animate-fade-up-3 mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
             href="/programs"
-            class="rounded-lg bg-navy-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-700"
+            class="group inline-flex items-center gap-2 rounded-lg bg-navy-900 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-navy-700 hover:shadow-md"
           >
             Explore All 9 Programs
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
           </a>
           <a
             href="/contact"
-            class="rounded-lg border border-border-subtle bg-white px-6 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-surface-soft"
+            class="rounded-lg border border-border-subtle bg-white px-6 py-3 text-sm font-semibold text-navy-900 transition-all hover:-translate-y-0.5 hover:bg-surface-soft hover:shadow-xs"
           >
             Book Free Counseling
           </a>
@@ -63,28 +94,71 @@ const faqSchema = {
 
       <!-- Audience Selector Cards -->
       <div class="mt-14 grid gap-6 md:grid-cols-3">
-        {AUDIENCE_CARDS.map((card) => (
+        {AUDIENCE_CARDS.map((card, idx) => (
           <a
             href={card.href}
-            class="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-6 shadow-xs transition-all hover:border-brand-blue/40 hover:shadow-md"
+            data-reveal
+            data-reveal-delay={idx * 90}
+            class="card-lift group flex flex-col justify-between rounded-2xl border border-border-subtle bg-white/95 p-6 shadow-xs backdrop-blur-xs hover:border-brand-blue/40 hover:shadow-lg"
           >
             <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue">
-                {card.subtitle}
-              </span>
-              <h2 class="mt-2 font-display text-xl font-bold text-navy-900 group-hover:text-brand-blue transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-blue">
+                  {card.subtitle}
+                </span>
+                <span class="icon-badge" aria-hidden="true">
+                  {idx === 0 && (
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" />
+                    </svg>
+                  )}
+                  {idx === 1 && (
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+                    </svg>
+                  )}
+                  {idx === 2 && (
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+              <h2 class="mt-3 font-display text-xl font-bold tracking-[-0.018em] text-navy-900 group-hover:text-brand-blue transition-colors">
                 {card.title}
               </h2>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-ink">
+              <p class="mt-2.5 text-[14.5px] leading-[1.62] text-slate-ink">
                 {card.description}
               </p>
             </div>
             <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 group-hover:text-brand-blue transition-colors">
               {card.cta}
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
             </div>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Industry Tooling Strip -->
+  <section class="border-b border-border-subtle bg-surface-soft/80 py-4" aria-label="Industry tools covered">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <span class="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-ink">
+        Core Stack Covered
+      </span>
+      <div class="marquee-mask w-full overflow-hidden">
+        <div class="marquee-track">
+          {[...TOOLING_STACK, ...TOOLING_STACK].map((tool, index) => (
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-navy-800 shadow-2xs"
+              aria-hidden={index >= TOOLING_STACK.length ? 'true' : undefined}
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-blue/75" aria-hidden="true"></span>
+              {tool}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -93,11 +167,16 @@ const faqSchema = {
   <section class="border-b border-border-subtle bg-white py-10">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {TRUST_METRICS.map((item) => (
-          <div class="rounded-xl border border-border-subtle bg-surface-soft p-5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-ink">{item.label}</p>
-            <p class="mt-1.5 font-display text-xl font-bold text-navy-900">{item.value}</p>
-            <p class="mt-1 text-xs leading-relaxed text-slate-ink">{item.detail}</p>
+        {TRUST_METRICS.map((item, idx) => (
+          <div
+            data-reveal
+            data-reveal-delay={idx * 70}
+            class="card-lift relative overflow-hidden rounded-xl border border-border-subtle bg-surface-soft p-5 hover:border-brand-blue/30 hover:shadow-sm"
+          >
+            <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand-blue/70 via-outcome-teal/60 to-transparent" aria-hidden="true"></div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-ink">{item.label}</p>
+            <p class="mt-1.5 type-metric text-navy-900">{item.value}</p>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-slate-ink">{item.detail}</p>
           </div>
         ))}
       </div>
@@ -109,13 +188,13 @@ const faqSchema = {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
         <div class="lg:col-span-5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue">About VTI Solutions</span>
-          <h2 class="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
-            A Calm, Reliable Bridge Between College Degrees and Real Careers.
+          <span class="type-eyebrow text-brand-blue">About VTI Solutions</span>
+          <h2 class="mt-3 type-section-title text-navy-900">
+            A Calm, Reliable Bridge Between College Degrees and <span class="type-serif-accent text-brand-blue">Real Careers.</span>
           </h2>
-          <p class="mt-4 text-sm leading-relaxed text-slate-ink sm:text-base">
-            We partner with <strong>UG/PG Arts &amp; Science students</strong>, <strong>Engineering graduates</strong>,
-            and <strong>Working Professionals</strong> who want practical, industry-aligned capability without noisy
+          <p class="mt-4 text-[15.5px] leading-[1.7] text-slate-ink">
+            We partner with <strong class="font-semibold text-navy-900">UG/PG Arts &amp; Science students</strong>, <strong class="font-semibold text-navy-900">Engineering graduates</strong>,
+            and <strong class="font-semibold text-navy-900">Working Professionals</strong> who want practical, industry-aligned capability without noisy
             hype or unrealistic schedules.
           </p>
           <div class="mt-6 flex flex-wrap gap-3">
@@ -136,10 +215,14 @@ const faqSchema = {
 
         <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
           {ABOUT_PILLARS.map((pillar, idx) => (
-            <div class="rounded-2xl border border-border-subtle bg-white p-5">
-              <span class="font-mono text-xs font-semibold text-brand-blue">0{idx + 1}</span>
-              <h3 class="mt-2 font-display text-base font-bold text-navy-900">{pillar.title}</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-slate-ink sm:text-sm">{pillar.description}</p>
+            <div
+              data-reveal
+              data-reveal-delay={idx * 80}
+              class="card-lift rounded-2xl border border-border-subtle bg-white p-5 hover:border-brand-blue/35 hover:shadow-sm"
+            >
+              <span class="inline-flex items-center rounded-md bg-brand-blue/10 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-brand-blue">0{idx + 1}</span>
+              <h3 class="mt-2.5 font-display text-[17px] font-bold tracking-[-0.015em] text-navy-900">{pillar.title}</h3>
+              <p class="mt-1.5 text-[14px] leading-[1.62] text-slate-ink">{pillar.description}</p>
             </div>
           ))}
         </div>
@@ -152,11 +235,11 @@ const faqSchema = {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div class="max-w-2xl">
-          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue">Our Services</span>
-          <h2 class="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+          <span class="type-eyebrow text-brand-blue">Our Services</span>
+          <h2 class="mt-3 type-section-title text-navy-900">
             How VTI Solutions Supports Learners &amp; Institutions
           </h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-ink">
+          <p class="mt-2.5 text-[15px] leading-relaxed text-slate-ink">
             Every program in our catalog fits into six clear training and institutional service lines.
           </p>
         </div>
@@ -166,14 +249,37 @@ const faqSchema = {
       </div>
 
       <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {SERVICES_OFFERINGS.map((service) => (
-          <article class="flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-surface-soft p-6 transition-all hover:border-slate-300 hover:bg-white hover:shadow-sm">
+        {SERVICES_OFFERINGS.map((service, idx) => (
+          <article
+            data-reveal
+            data-reveal-delay={idx * 70}
+            class="card-lift group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-surface-soft p-6 hover:border-brand-blue/35 hover:bg-white hover:shadow-md"
+          >
             <div>
-              <span class="inline-flex rounded-full border border-border-subtle bg-white px-2.5 py-0.5 text-xs font-semibold text-navy-700">
-                {service.tag}
-              </span>
-              <h3 class="mt-3 font-display text-lg font-bold text-navy-900">{service.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-ink">{service.description}</p>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex rounded-full border border-border-subtle bg-white px-2.5 py-0.5 text-xs font-semibold text-navy-700">
+                  {service.tag}
+                </span>
+                <span class="icon-badge h-9 w-9" aria-hidden="true">
+                  {idx % 3 === 0 && (
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3" />
+                    </svg>
+                  )}
+                  {idx % 3 === 1 && (
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z" />
+                    </svg>
+                  )}
+                  {idx % 3 === 2 && (
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+              <h3 class="mt-4 type-card-title text-navy-900">{service.title}</h3>
+              <p class="mt-2 text-[14.5px] leading-[1.62] text-slate-ink">{service.description}</p>
             </div>
             <div class="mt-5 pt-3 border-t border-border-subtle">
               <a
@@ -181,7 +287,7 @@ const faqSchema = {
                 class="inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:text-brand-blue-dark"
               >
                 {service.cta}
-                <span aria-hidden="true">&rarr;</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
               </a>
             </div>
           </article>
@@ -195,11 +301,11 @@ const faqSchema = {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div class="max-w-2xl">
-          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue">Curriculum Catalog</span>
-          <h2 class="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+          <span class="type-eyebrow text-brand-blue">Curriculum Catalog</span>
+          <h2 class="mt-3 type-section-title text-navy-900">
             Programs Designed Around Your Background
           </h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-ink">
+          <p class="mt-2.5 text-[15px] leading-relaxed text-slate-ink">
             Select your profile to filter relevant tracks—from no-coding-required analytics and commerce tech to full-stack engineering and cloud.
           </p>
         </div>
@@ -248,18 +354,28 @@ const faqSchema = {
   <section class="border-t border-border-subtle bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
-        <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue">How We Teach</span>
-        <h2 class="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+        <span class="type-eyebrow text-brand-blue">How We Teach</span>
+        <h2 class="mt-3 type-section-title text-navy-900">
           Calm, Structured Progression From First Principles to Interviews
         </h2>
       </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
-        {PEDAGOGY_STEPS.map((item) => (
-          <div class="rounded-2xl border border-border-subtle bg-surface-soft p-6">
-            <span class="font-mono text-sm font-semibold text-brand-blue">{item.step}</span>
-            <h3 class="mt-3 font-display text-lg font-bold text-navy-900">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-ink">{item.description}</p>
+      <div class="relative mt-10 grid gap-6 md:grid-cols-3">
+        <div
+          class="pointer-events-none absolute top-10 right-16 left-16 hidden h-px bg-gradient-to-r from-brand-blue/30 via-outcome-teal/40 to-brand-blue/30 md:block"
+          aria-hidden="true"
+        ></div>
+        {PEDAGOGY_STEPS.map((item, idx) => (
+          <div
+            data-reveal
+            data-reveal-delay={idx * 90}
+            class="card-lift relative rounded-2xl border border-border-subtle bg-surface-soft p-6 hover:border-brand-blue/35 hover:shadow-md"
+          >
+            <span class="relative z-10 inline-flex h-8 min-w-8 items-center justify-center rounded-full border border-brand-blue/25 bg-white px-2.5 font-mono text-xs font-semibold tabular-nums text-brand-blue shadow-2xs">
+              {item.step}
+            </span>
+            <h3 class="mt-4 type-card-title text-navy-900">{item.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-[1.62] text-slate-ink">{item.description}</p>
           </div>
         ))}
       </div>
@@ -271,8 +387,8 @@ const faqSchema = {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-outcome-teal">Learner Outcomes</span>
-          <h2 class="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+          <span class="type-eyebrow text-outcome-teal">Learner Outcomes</span>
+          <h2 class="mt-3 type-section-title text-navy-900">
             Real Transitions Across Streams &amp; Experience Levels
           </h2>
         </div>
@@ -282,19 +398,23 @@ const faqSchema = {
       </div>
 
       <div class="mt-10 grid gap-6 md:grid-cols-2">
-        {outcomes.map(({ data }) => (
-          <article class="rounded-2xl border border-border-subtle bg-white p-6">
+        {outcomes.map(({ data }, idx) => (
+          <article
+            data-reveal
+            data-reveal-delay={idx * 80}
+            class="card-lift rounded-2xl border border-border-subtle bg-white p-6 hover:border-brand-blue/30 hover:shadow-md"
+          >
             <div class="flex items-center justify-between gap-3">
-              <h3 class="font-display text-base font-bold text-navy-900">{data.name}</h3>
+              <h3 class="font-display text-[17px] font-bold tracking-[-0.015em] text-navy-900">{data.name}</h3>
               <span class="rounded-full bg-surface-mist px-2.5 py-0.5 text-xs font-medium text-navy-700">
                 {data.segmentLabel}
               </span>
             </div>
-            <p class="mt-2 text-xs text-slate-ink">
+            <p class="mt-2 text-[13px] font-medium text-slate-ink">
               {data.before} &rarr; <span class="font-semibold text-outcome-teal">{data.after}</span>
             </p>
-            <blockquote class="mt-4 text-sm leading-relaxed text-navy-800">
-              "{data.quote}"
+            <blockquote class="mt-4 border-l-2 border-brand-blue/35 pl-4 type-quote text-navy-800">
+              “{data.quote}”
             </blockquote>
             <p class="mt-4 border-t border-border-subtle pt-3 text-xs text-slate-ink">
               <span class="font-semibold text-navy-900">Program:</span> {data.programTitle}
@@ -306,17 +426,18 @@ const faqSchema = {
   </section>
 
   <!-- For Colleges Banner -->
-  <section class="border-t border-border-subtle bg-navy-900 py-16 text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section class="vti-dark-banner relative overflow-hidden border-t border-border-subtle bg-navy-900 py-16 text-white">
+    <div class="bg-hero-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid items-center gap-8 lg:grid-cols-3">
         <div class="lg:col-span-2">
           <span class="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-200">
             Institutional Partnerships &amp; College MoUs
           </span>
-          <h2 class="mt-4 font-display text-2xl font-bold sm:text-3xl">
+          <h2 class="mt-4 type-section-title text-white">
             Partner With VTI Solutions for Campus Value-Added Courses &amp; Placement Readiness
           </h2>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+          <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-300">
             We collaborate with Arts &amp; Science and Engineering colleges on semester-aligned Value-Added Courses (VAC),
             Faculty Development Programs (FDP), and final-year placement bootcamps.
           </p>
@@ -324,7 +445,7 @@ const faqSchema = {
         <div class="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
           <a
             href="/for-colleges"
-            class="inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-100"
+            class="vti-banner-btn-light inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition-all hover:-translate-y-0.5 hover:bg-slate-100"
           >
             Explore College Partnerships
           </a>
@@ -342,17 +463,17 @@ const faqSchema = {
   <!-- FAQs -->
   <section class="bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-center font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+      <h2 class="text-center type-section-title text-navy-900">
         Frequently Asked Questions
       </h2>
       <div class="mt-10 divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-surface-soft">
         {HOME_FAQS.map((faq) => (
           <details class="group p-6">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold text-navy-900">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[17px] font-semibold tracking-[-0.01em] text-navy-900">
               <span>{faq.question}</span>
               <span class="text-slate-400 transition-transform group-open:rotate-45">+</span>
             </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-ink">{faq.answer}</p>
+            <p class="mt-3 text-[15px] leading-[1.68] text-slate-ink">{faq.answer}</p>
           </details>
         ))}
       </div>
@@ -363,8 +484,8 @@ const faqSchema = {
   <section class="border-t border-border-subtle bg-surface-soft py-14">
     <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
       <div>
-        <h2 class="font-display text-2xl font-bold text-navy-900">Unsure which track fits your degree or experience?</h2>
-        <p class="mt-1.5 text-sm text-slate-ink">
+        <h2 class="font-display text-2xl font-bold tracking-[-0.02em] text-navy-900 sm:text-[1.75rem]">Unsure which track fits your degree or experience?</h2>
+        <p class="mt-1.5 text-[15px] text-slate-ink">
           Speak calmly with a VTI Solutions advisor—no aggressive sales calls, just clear roadmap guidance.
         </p>
       </div>
