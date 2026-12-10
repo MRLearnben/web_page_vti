@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('resources');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} | ${SITE.name}`} description={post.data.description}>
+  <article class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <a href="/resources" class="text-xs font-semibold text-brand-blue hover:underline">
+        &larr; Back to Resources
+      </a>
+
+      <div class="mt-6 flex items-center gap-3 text-xs text-slate-ink">
+        <span class="rounded-full border border-border-subtle bg-surface-soft px-3 py-1 font-semibold text-navy-700">
+          {post.data.audienceTag}
+        </span>
+        <span>{post.data.publishedAt}</span>
+        <span>&bull;</span>
+        <span>{post.data.readTime}</span>
+      </div>
+
+      <h1 class="mt-4 font-display text-3xl font-extrabold leading-tight text-navy-900 sm:text-4xl">
+        {post.data.title}
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed text-slate-ink">
+        {post.data.description}
+      </p>
+
+      <div class="mt-10 space-y-5 border-t border-border-subtle pt-8 text-base leading-relaxed text-navy-800 [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-navy-900 [&_a]:font-semibold [&_a]:text-brand-blue [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_code]:rounded [&_code]:bg-surface-mist [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-sm">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

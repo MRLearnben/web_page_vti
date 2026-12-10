@@ -1,0 +1,11 @@
+{
+  "order": 3,
+  "name": "Nandhini V.",
+  "segment": "working-pro",
+  "segmentLabel": "Working Professional",
+  "before": "3 Years in IT Application Support",
+  "after": "Cloud & DevOps Associate",
+  "programTitle": "Cloud & DevOps Foundations (AWS)",
+  "quote": "The weekend live structure meant I never had to risk my current job. Hands-on Terraform and GitHub Actions labs bridged the exact gap between support tickets and cloud engineering.",
+  "projectHighlight": "Automated a containerized AWS deployment pipeline using Docker, GitHub Actions, and Terraform."
+}

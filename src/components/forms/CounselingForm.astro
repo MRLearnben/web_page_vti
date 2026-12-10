@@ -1,0 +1,156 @@
+---
+import { SITE } from '../../data/site';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  defaultAudience?: string;
+  compact?: boolean;
+}
+
+const {
+  heading = 'Request Free Career Counseling',
+  subheading = 'Share your academic or work background and a VTI Solutions advisor will help you pick the right track.',
+  defaultAudience = 'UG/PG Arts & Science Student',
+  compact = false,
+} = Astro.props;
+---
+
+<div class="rounded-2xl border border-border-subtle bg-white p-6 shadow-sm sm:p-8">
+  <h3 class="font-display text-xl font-bold text-navy-900">{heading}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-slate-ink">{subheading}</p>
+
+  <form id="vti-counseling-form" class="mt-6 space-y-4">
+    <div class:list={['grid gap-4', compact ? 'grid-cols-1' : 'sm:grid-cols-2']}>
+      <div>
+        <label for="lead-name" class="block text-xs font-semibold uppercase tracking-wide text-navy-800">
+          Full Name
+        </label>
+        <input
+          id="lead-name"
+          name="name"
+          type="text"
+          required
+          placeholder="Your full name"
+          class="mt-1.5 w-full rounded-lg border border-border-subtle bg-surface-soft px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-brand-blue focus:bg-white"
+        />
+      </div>
+      <div>
+        <label for="lead-phone" class="block text-xs font-semibold uppercase tracking-wide text-navy-800">
+          Phone / WhatsApp
+        </label>
+        <input
+          id="lead-phone"
+          name="phone"
+          type="tel"
+          required
+          placeholder="+91 98XXX XXXXX"
+          class="mt-1.5 w-full rounded-lg border border-border-subtle bg-surface-soft px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-brand-blue focus:bg-white"
+        />
+      </div>
+    </div>
+
+    <div class:list={['grid gap-4', compact ? 'grid-cols-1' : 'sm:grid-cols-2']}>
+      <div>
+        <label for="lead-audience" class="block text-xs font-semibold uppercase tracking-wide text-navy-800">
+          Current Background
+        </label>
+        <select
+          id="lead-audience"
+          name="audience"
+          class="mt-1.5 w-full rounded-lg border border-border-subtle bg-surface-soft px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-brand-blue focus:bg-white"
+        >
+          <option selected={defaultAudience === 'UG/PG Arts & Science Student'}>UG/PG Arts &amp; Science Student</option>
+          <option selected={defaultAudience === 'Engineering Student (B.E / B.Tech / M.Tech)'}>Engineering Student (B.E / B.Tech / M.Tech)</option>
+          <option selected={defaultAudience === 'Working Professional'}>Working Professional</option>
+          <option selected={defaultAudience === 'College / Institution Representative'}>College / Institution Representative</option>
+        </select>
+      </div>
+      <div>
+        <label for="lead-interest" class="block text-xs font-semibold uppercase tracking-wide text-navy-800">
+          Program / Area of Interest
+        </label>
+        <select
+          id="lead-interest"
+          name="interest"
+          class="mt-1.5 w-full rounded-lg border border-border-subtle bg-surface-soft px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-brand-blue focus:bg-white"
+        >
+          <option>Applied Data Analytics &amp; Business Intelligence</option>
+          <option>Full-Stack Web Engineering (MERN)</option>
+          <option>Java &amp; Spring Boot Enterprise Development</option>
+          <option>Python, Data Science &amp; Applied AI</option>
+          <option>Cloud &amp; DevOps Foundations (AWS)</option>
+          <option>UI/UX &amp; Product Design</option>
+          <option>Digital Marketing, Analytics &amp; Growth</option>
+          <option>Accounting Tech, Tally &amp; Financial Analytics</option>
+          <option>Campus Placement &amp; Career Readiness</option>
+          <option>College MoU / Value-Added Course</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="lead-notes" class="block text-xs font-semibold uppercase tracking-wide text-navy-800">
+        Questions or Preferred Callback Time (Optional)
+      </label>
+      <textarea
+        id="lead-notes"
+        name="notes"
+        rows="3"
+        placeholder="e.g., Looking for weekend timings or final-year placement preparation..."
+        class="mt-1.5 w-full rounded-lg border border-border-subtle bg-surface-soft px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-brand-blue focus:bg-white"
+      ></textarea>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center rounded-lg bg-brand-blue px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-blue-dark"
+      >
+        Send via WhatsApp Advisor
+      </button>
+      <a
+        href={SITE.phoneHref}
+        class="inline-flex items-center justify-center rounded-lg border border-border-subtle bg-surface-soft px-4 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:bg-surface-mist"
+      >
+        Or Call {SITE.phoneDisplay}
+      </a>
+    </div>
+
+    <p id="vti-form-status" class="hidden rounded-lg bg-surface-mist px-3.5 py-2.5 text-xs font-medium text-outcome-teal"></p>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('vti-counseling-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('vti-form-status');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const phone = String(data.get('phone') ?? '').trim();
+    const audience = String(data.get('audience') ?? '').trim();
+    const interest = String(data.get('interest') ?? '').trim();
+    const notes = String(data.get('notes') ?? '').trim();
+
+    const text = [
+      `Hello VTI Solutions, I would like career counseling.`,
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Background: ${audience}`,
+      `Program Interest: ${interest}`,
+      notes ? `Notes: ${notes}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const waUrl = `https://wa.me/918428460424?text=${encodeURIComponent(text)}`;
+    if (statusEl) {
+      statusEl.textContent =
+        'Opening WhatsApp with your details pre-filled. You can also call +91 84284 60424 directly.';
+      statusEl.classList.remove('hidden');
+    }
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  });
+</script>

@@ -1,0 +1,206 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CounselingForm from '../../components/forms/CounselingForm.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs');
+  return programs.map((program) => ({
+    params: { slug: program.id },
+    props: { program },
+  }));
+}
+
+const { program } = Astro.props;
+const { data } = program;
+const { Content } = await render(program);
+
+const courseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: data.title,
+  description: data.summary,
+  provider: {
+    '@type': 'Organization',
+    name: SITE.name,
+    sameAs: SITE.url,
+  },
+};
+---
+
+<BaseLayout title={`${data.title} | ${SITE.name}`} description={data.summary} jsonLd={courseSchema}>
+  <section class="border-b border-border-subtle bg-surface-soft py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <a href="/programs" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue hover:underline">
+        &larr; Back to All Programs
+      </a>
+
+      <div class="mt-6 grid gap-10 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy-700 border border-border-subtle">
+              {data.domain}
+            </span>
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-outcome-teal border border-border-subtle">
+              {data.prerequisite}
+            </span>
+            {data.audienceLabels.map((label) => (
+              <span class="rounded-full bg-navy-900/5 px-3 py-1 text-xs font-medium text-navy-800">
+                {label}
+              </span>
+            ))}
+          </div>
+
+          <h1 class="mt-4 font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">
+            {data.title}
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-slate-ink sm:text-lg">
+            {data.summary}
+          </p>
+
+          <div class="mt-6 prose prose-slate max-w-none text-sm leading-relaxed text-navy-800">
+            <Content />
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-2">
+            {data.toolsCovered.map((tool) => (
+              <span class="rounded-lg border border-border-subtle bg-white px-3 py-1 font-mono text-xs font-medium text-navy-900">
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <aside class="rounded-2xl border border-border-subtle bg-white p-6 shadow-xs h-fit">
+          <h2 class="font-display text-lg font-bold text-navy-900">Program Snapshot</h2>
+          <dl class="mt-4 space-y-3 border-t border-border-subtle pt-4 text-sm">
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-ink">Duration</dt>
+              <dd class="font-semibold text-navy-900">{data.durationWeeks} Weeks</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-ink">Schedule</dt>
+              <dd class="font-semibold text-navy-900">{data.scheduleFormat}</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-ink">Prerequisite</dt>
+              <dd class="font-semibold text-outcome-teal">{data.prerequisite}</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-ink">Next Cohort</dt>
+              <dd class="font-semibold text-navy-900">{data.nextCohort}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-6 space-y-2.5">
+            <a
+              href="#program-counseling"
+              class="block w-full rounded-lg bg-brand-blue px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-blue-dark"
+            >
+              Request Syllabus &amp; Fee Details
+            </a>
+            <a
+              href={SITE.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full rounded-lg border border-border-subtle bg-surface-soft px-4 py-2.5 text-center text-sm font-semibold text-navy-900 transition-colors hover:bg-surface-mist"
+            >
+              WhatsApp {SITE.phoneDisplay}
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights & Target Roles -->
+  <section class="bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div class="rounded-2xl border border-border-subtle bg-surface-soft p-6 sm:p-8">
+          <h2 class="font-display text-xl font-bold text-navy-900">Key Program Outcomes</h2>
+          <ul class="mt-4 space-y-3">
+            {data.highlights.map((item) => (
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-navy-800">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-blue"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-border-subtle bg-surface-soft p-6 sm:p-8">
+          <h2 class="font-display text-xl font-bold text-navy-900">Target Job Roles</h2>
+          <p class="mt-2 text-sm text-slate-ink">
+            Roles our curriculum and capstone portfolio prepare you to apply for:
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {data.targetRoles.map((role) => (
+              <span class="rounded-lg border border-border-subtle bg-white px-3.5 py-2 text-sm font-medium text-navy-900">
+                {role}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Syllabus Modules -->
+  <section class="border-t border-border-subtle bg-surface-soft py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl font-bold text-navy-900">Curriculum Syllabus</h2>
+        <p class="mt-2 text-sm text-slate-ink">
+          Structured weekly modules balancing clear conceptual walkthroughs with hands-on exercises.
+        </p>
+      </div>
+
+      <div class="mt-8 space-y-4">
+        {data.modules.map((mod, idx) => (
+          <details open={idx === 0} class="group rounded-2xl border border-border-subtle bg-white p-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-navy-900">
+              <span>{mod.title}</span>
+              <span class="text-slate-400 transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <ul class="mt-4 space-y-2 border-t border-border-subtle pt-4">
+              {mod.topics.map((topic) => (
+                <li class="flex items-start gap-2.5 text-sm text-slate-ink">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>
+                  <span>{topic}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Capstones -->
+  <section class="border-t border-border-subtle bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl font-bold text-navy-900">Real-World Capstone Projects</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {data.capstones.map((cap, idx) => (
+          <div class="rounded-2xl border border-border-subtle bg-surface-soft p-6">
+            <span class="font-mono text-xs font-semibold text-brand-blue">CAPSTONE 0{idx + 1}</span>
+            <h3 class="mt-2 font-display text-lg font-bold text-navy-900">{cap.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-ink">{cap.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Counseling Anchor -->
+  <section id="program-counseling" class="border-t border-border-subtle bg-surface-soft py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <CounselingForm
+        heading={`Get Full Syllabus & Batch Schedule for ${data.shortTitle}`}
+        subheading="Speak with an academic advisor to check eligibility, upcoming batch dates, and student/installment options."
+      />
+    </div>
+  </section>
+</BaseLayout>

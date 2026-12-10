@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title={`Terms of Use | ${SITE.name}`}>
+  <section class="py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h1 class="font-display text-3xl font-bold text-navy-900">Terms of Use</h1>
+      <p class="mt-4 text-sm text-slate-ink">
+        By accessing the {SITE.name} website, you agree to use the published curriculum outlines and career resources for lawful, personal, or institutional evaluation purposes.
+      </p>
+      <div class="mt-8 space-y-6 text-sm leading-relaxed text-navy-800">
+        <div>
+          <h2 class="font-display text-lg font-bold text-navy-900">1. Program Schedules &amp; Syllabi</h2>
+          <p class="mt-2 text-slate-ink">
+            Program curricula, duration, and batch timings are periodically updated to reflect current industry practices. Exact cohort dates and fee terms are confirmed during enrollment.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-display text-lg font-bold text-navy-900">2. Intellectual Property</h2>
+          <p class="mt-2 text-slate-ink">
+            All curriculum structures, guides, and branding belong to {SITE.name} unless otherwise noted.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

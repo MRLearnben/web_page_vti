@@ -1,0 +1,11 @@
+{
+  "order": 1,
+  "name": "Priyadharshini S.",
+  "segment": "arts-science",
+  "segmentLabel": "Arts & Science Graduate",
+  "before": "B.Sc Mathematics (Zero prior coding)",
+  "after": "Junior Data Analyst",
+  "programTitle": "Applied Data Analytics & Business Intelligence",
+  "quote": "I used to think analytics required a computer science degree. Starting with Excel and SQL step by step gave me the clarity and confidence to explain my Power BI projects in interviews.",
+  "projectHighlight": "Built a multi-table retail margin & cohort retention dashboard in SQL and Power BI."
+}

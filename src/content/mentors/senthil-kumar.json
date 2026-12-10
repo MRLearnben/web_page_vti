@@ -1,0 +1,8 @@
+{
+  "order": 3,
+  "name": "Senthil Kumar N.",
+  "role": "Cloud & DevOps Instructor",
+  "expertise": ["AWS", "Linux", "Docker", "Terraform", "CI/CD"],
+  "experience": "8+ Years in Cloud Infrastructure",
+  "bio": "Focuses on practical Linux diagnostics, reproducible infrastructure-as-code labs, and helping support engineers move into DevOps."
+}

@@ -1,0 +1,11 @@
+{
+  "order": 2,
+  "name": "Karthik R.",
+  "segment": "engineering",
+  "segmentLabel": "Engineering Graduate",
+  "before": "Final-Year B.E (ECE) Student",
+  "after": "Associate Software Engineer",
+  "programTitle": "Java & Spring Boot Enterprise Development",
+  "quote": "College covered syntax, not how backend services are structured. Reviewing Spring Boot APIs and database design with mentors turned my final-year project into my strongest talking point.",
+  "projectHighlight": "Engineered a layered Spring Boot order & inventory REST API with MySQL and JUnit tests."
+}
