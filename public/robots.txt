@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vtisolutions.in/sitemap-index.xml
+Sitemap: https://vtisolution.in/sitemap-index.xml

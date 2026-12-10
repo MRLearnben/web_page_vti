@@ -3,7 +3,7 @@ export const SITE = {
   tagline: 'Skill & Career Development for College Students and Working Professionals',
   description:
     'Practical, mentor-led programs for UG/PG Arts & Science students, Engineering graduates, and Working Professionals. Build job-ready skills with guided capstones and placement support.',
-  url: 'https://vtisolutions.in',
+  url: 'https://vtisolution.in',
   phoneDisplay: '+91 84284 60424',
   phoneHref: 'tel:+918428460424',
   whatsappHref:

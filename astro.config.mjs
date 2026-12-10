@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://vtisolutions.in',
+  site: 'https://vtisolution.in',
   output: 'static',
   integrations: [mdx(), sitemap()],
   vite: {

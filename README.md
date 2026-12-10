@@ -17,15 +17,19 @@ npm run build
 
 Outputs static HTML, CSS, JS, and `sitemap-index.xml` to `dist/`.
 
-## Deploying for Free on Cloudflare Pages
+## Deploying for Free on Cloudflare Workers (Static Assets)
 
-1. Push this repository to GitHub (private or public).
-2. Open **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Use these build settings:
-   - **Framework preset**: `Astro`
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-4. Attach your custom domain under **Custom domains**.
+This project is pre-configured with `wrangler.jsonc` (`assets.directory = "./dist"`):
+
+1. Authenticate Wrangler with your free Cloudflare account (one-time):
+   ```bash
+   npx wrangler login
+   ```
+2. Build and deploy:
+   ```bash
+   npm run deploy
+   ```
+3. Attach your custom domain under **Cloudflare Dashboard → Workers & Pages → vti-solutions → Settings → Domains & Routes**.
 
 ## Updating Content
 
